@@ -13,11 +13,11 @@
 [![Vite](https://img.shields.io/badge/Vite-8-071E41?style=flat-square&logo=vite)](https://vite.dev/)
 [![Node](https://img.shields.io/badge/Node-22-071E41?style=flat-square&logo=nodedotjs)](https://nodejs.org/)
 
-[Explore the Website](https://momentumtransporthauling.com) · [Request a Quote](https://momentumtransporthauling.com) · [Architecture](#platform-architecture) · [Developer Setup](#developer-quickstart) · [Operational Readiness](#release--operational-readiness)
+[Explore the Website](https://momentumtransporthauling.com) · [Request a Quote](https://momentumtransporthauling.com) · [Architecture](#platform-architecture) · [Visual Process Flows](#visual-process-flows) · [Developer Setup](#developer-quickstart) · [Operational Readiness](#release--operational-readiness)
 
 </div>
 
-> **Engineering status (source-reviewed 2026-12-29):** This document describes capabilities implemented or represented in the `main` source tree at commit `c5e4f67ae33c76f0b5109a11526ce7c784fcfeaf`. Source availability is **not** proof of successful live deployment or third-party delivery. In particular, end-to-end delivery of quote notifications to both official inboxes has **not** been independently established. This documentation PR does not deploy or alter application logic.
+> **Engineering status (source-reviewed 2026-12-29):** This document describes capabilities implemented or represented in the `main` source tree at commit `c5e4f67ae33c76f0b5109a11526ce7c784fcfeaf`. Source availability is **not** proof of successful live deployment or third-party delivery. In particular, end-to-end delivery of quote notifications to both official inboxes has **not** been independently established. Documentation updates describe, but do not alter, application logic.
 
 ## Platform at a glance
 
@@ -51,6 +51,46 @@ Momentum is a customer-facing transportation and hauling website backed by a Typ
 - Special handling, loading requirements, pickup/delivery dates, estimated weight and cargo details.
 
 The shared set of categories and normalization rules lives in `src/shared/quoteSchema.ts`. Shipment pricing, permits, capacity and acceptance require human operations review; an illustrative estimate is **not** a binding freight quotation.
+
+## Visual process flows
+
+The following process illustrations map the website's customer experience and engineering workflows. Moving vector paths show the direction of information and control; they are explanatory diagrams, not live telemetry.
+
+### Customer experience
+
+<img src="docs/assets/momentum-customer-journey.svg" width="100%" alt="Customer journey: discover services, use the illustrative corridor estimator, submit a structured quote and retain a reference for human operations review" />
+
+The corridor estimator uses predefined values and service multipliers. It is not live route optimization. A visitor can proceed to the quote form; the estimate is not binding.
+
+### Quote engine: intake, validation and persistence
+
+<img src="docs/assets/momentum-quote-processing.svg" width="100%" alt="Quote intake flow: shared schema validation, Express validation and idempotency, configured Supabase RPC, quote reference and separate notification rows" />
+
+With Supabase configured, the RPC is intended to create the quote and notification rows in one operation. Local fallback mode has different persistence and operational assumptions.
+
+### Advisory AI decision flow
+
+<img src="docs/assets/momentum-ai-assist.svg" width="100%" alt="Quote-assist API branches to configured Gemini or a rule-based fallback, returning an advisory estimate requiring human operations review" />
+
+The AI endpoint is optional; its existence does not imply autonomous dispatch, live vehicle tracking or a guaranteed freight rate.
+
+### Notification reliability and recovery
+
+<img src="docs/assets/momentum-notification-flow.svg" width="100%" alt="Outbox worker claims pending rows and sends separate operations and general inbox notifications via Resend; failures have retry or terminal states, and final receipt needs separate verification" />
+
+The two recipient records must be verified individually. Provider acceptance, retry handling and actual inbox receipt are distinct stages.
+
+### Contact and careers intake
+
+<img src="docs/assets/momentum-contact-careers.svg" width="100%" alt="Contact and careers forms submit to their separate Express API endpoints and use configured email handling via Resend or SMTP" />
+
+Contact and careers submissions use configured email transport, not the same durable quote/outbox persistence path.
+
+### Engineering and release quality gates
+
+<img src="docs/assets/momentum-release-engineering.svg" width="100%" alt="Source control, CI checks, evidence review, GitHub Pages frontend, separate Railway backend and operational acceptance" />
+
+Type checking, production build, quote regression and responsive/accessibility checks are release evidence; deployment health and notification receipt require independent acceptance. See [Testing and release workflow](#testing-and-release-workflow).
 
 ## Platform architecture
 
@@ -213,7 +253,7 @@ Release gates are detailed in [OPERATIONS.md](docs/OPERATIONS.md), with engineer
 
 ## Visual identity and accessibility
 
-This repository documentation includes three original, self-hosted SVG images: animated hero artwork, a conceptual corridor network and the system architecture. Each has alternative text, image titles and descriptions. The vector animation runs through SVG motion paths; in environments that restrict SVG animation or where reduced motion is requested, readers still see the static visual structure. GitHub may limit or sanitize advanced SVG animation depending on its renderer. These graphics describe the product; they are **not** proof of real-time fleet GPS, live routing or automated dispatch.
+This repository documentation includes nine original, self-hosted SVG images: animated hero artwork, a conceptual corridor network, the system architecture and six coordinated process-flow illustrations. Each has alternative text, image titles and descriptions. Process-flow graphics use Momentum’s navy, gold and cyan treatment, differentiated paths, vector iconography and a static readable layout. The vector animation runs through SVG motion paths; in environments that restrict SVG animation or where reduced motion is requested, readers still see the static visual structure. GitHub may limit or sanitize advanced SVG animation depending on its renderer. These graphics describe the product; they are **not** proof of real-time fleet GPS, live routing or automated dispatch.
 
 Brand tokens from `src/config/company.ts`: **deep navy `#071E41`**, **gold `#C99A31`**, ivory white and slate.
 
