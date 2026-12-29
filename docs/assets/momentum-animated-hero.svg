@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+<title id="title">Momentum Transportation and Hauling — moving business forward</title>
+<desc id="desc">Animated gold freight routes connect logistics hubs across a navy technology grid. Motion respects reduced-motion settings.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#041228"/><stop offset="1" stop-color="#123761"/></linearGradient>
+<linearGradient id="gold" x2="1"><stop stop-color="#C99A31"/><stop offset=".5" stop-color="#F5D58B"/><stop offset="1" stop-color="#C99A31"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#7DA3C9" stroke-opacity=".11"/></pattern>
+<filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="1200" height="440" rx="22" fill="url(#bg)"/><rect width="1200" height="440" rx="22" fill="url(#grid)"/>
+<circle cx="1030" cy="220" r="170" fill="none" stroke="#C99A31" stroke-opacity=".12"/><circle cx="1030" cy="220" r="120" fill="none" stroke="#C99A31" stroke-opacity=".16"/>
+<g fill="none" stroke="#D9AE55" stroke-width="2.5" stroke-linecap="round"><path id="route1" d="M650 300 Q800 80 1100 128" stroke-dasharray="10 10" opacity=".8"/><path id="route2" d="M700 380 Q930 220 1160 320" stroke-dasharray="8 12" opacity=".55"/><path d="M820 90L1040 90L1120 185" opacity=".23"/></g>
+<g fill="#F5D58B"><circle r="8"><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#route1"/></animateMotion></circle><circle r="6"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#route2"/></animateMotion></circle></g>
+<g fill="#FFFFFF"><text x="72" y="93" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#E8BE65">MOMENTUM</text><text x="72" y="164" font-family="Arial,sans-serif" font-size="47" font-weight="800">TRANSPORTATION</text><text x="72" y="219" font-family="Arial,sans-serif" font-size="47" font-weight="800">&amp; HAULING</text><text x="75" y="274" font-family="Arial,sans-serif" font-size="23" fill="#DDE7F2">Moving Business Forward.</text></g>
+<path d="M75 302H510" stroke="url(#gold)" stroke-width="3"/>
+<g font-family="Arial,sans-serif" font-size="15" fill="#E6EDF7"><text x="76" y="352">FREIGHT</text><text x="215" y="352">HEAVY HAUL</text><text x="386" y="352">LOGISTICS</text></g>
+<g transform="translate(854 170)" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"><path d="M0 76V10H160V76M160 35H208L235 67V100H208M0 100H24M75 100H173M55 100H160"/><circle cx="49" cy="101" r="20" fill="#071E41"/><circle cx="190" cy="101" r="20" fill="#071E41"/><path d="M25 30H129M25 48H104" stroke-width="3"/></g>
+<text x="1135" y="405" text-anchor="end" fill="#B8C8DA" font-size="12" font-family="Arial,sans-serif">COLUMBIA · SOUTH CAROLINA</text>
+<style>@media (prefers-reduced-motion:reduce){animateMotion{display:none}}</style>
+</svg>
